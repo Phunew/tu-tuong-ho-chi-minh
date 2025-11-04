@@ -1,0 +1,378 @@
+/* --- Import Google Font --- */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
+
+/* --- Biến màu (Color Variables) & Cài đặt chung --- */
+:root {
+    --primary-color: #a00000; /* Màu đỏ chủ đạo */
+    --secondary-color: #ffd700; /* Vàng */
+    --text-color: #333;       /* Màu chữ chính */
+    --text-light: #555;      /* Màu chữ phụ */
+    --bg-color: #f8f9fa;      /* Màu nền trang */
+    --container-bg: #ffffff; /* Màu nền nội dung */
+    --border-color: #eaeaea;   /* Màu viền */
+}
+
+/* --- Reset & Thiết lập cơ bản --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Giúp quản lý padding/border dễ dàng */
+    scroll-behavior: smooth; /* Cho phép cuộn mượt khi bấm link */
+}
+
+body {
+    font-family: 'Lato', sans-serif; /* Áp dụng font mới */
+    line-height: 1.7; /* Tăng độ dãn dòng */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding-top: 55px; /* Thêm khoảng đệm cho navbar cố định */
+}
+
+/* --- THANH ĐIỀU HƯỚNG (NAVBAR) --- */
+#navbar {
+    background-color: #fff;
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 20px;
+    position: fixed; /* Cố định navbar */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* Đảm bảo navbar luôn ở trên cùng */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Cho phép xuống hàng trên màn hình nhỏ */
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.nav-links li a {
+    display: block;
+
+    /* SỬA LỖI: Giảm đệm và cỡ chữ để vừa 10 mục */
+    padding: 18px 10px; 
+    font-size: 0.78rem; 
+
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: bold;
+    text-transform: uppercase;
+    border-bottom: 3px solid transparent;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+}
+.nav-links li a:hover {
+    color: var(--primary-color);
+}
+
+/* Đây là class JavaScript sẽ thêm vào khi cuộn */
+.nav-links li a.active {
+    color: var(--primary-color);
+    border-bottom: 3px solid var(--primary-color);
+}
+
+
+/* --- Header (Đã đổi id thành "home") --- */
+#home {
+    background-color: var(--primary-color);
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 5px solid var(--secondary-color);
+}
+
+/* ĐÂY LÀ CSS MỚI CHO H1 (Đã xóa ký tự lạ) */
+#home h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin: 0; /* Xóa margin cũ */
+    color: white; /* Đặt màu trắng */
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3); /* Thêm bóng mờ cho dễ đọc */
+}
+
+
+
+/* --- Bố cục Main (Phần nội dung chính) --- */
+main {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: var(--container-bg);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* --- Thiết kế các Section --- */
+section {
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    
+    /* SỬA 2 DÒNG NÀY (từ 60px) */
+    padding-top: 55px;
+    margin-top: -55px;
+    
+    border-bottom: 2px solid var(--border-color);
+}
+/* Bỏ viền của section cuối cùng */
+section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+section h2 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+section h3 {
+    font-size: 1.5rem;
+    color: var(--text-color);
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+p, ul {
+    margin-bottom: 15px;
+    color: var(--text-light);
+}
+ul {
+    list-style-type: disc;
+    list-style-position: inside;
+    padding-left: 15px;
+}
+li {
+    margin-bottom: 10px;
+}
+
+/* --- Phần Giới thiệu (Ảnh & Chữ) --- */
+.intro-flex {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+.intro-text {
+    flex: 2; /* Chữ chiếm 2/3 */
+}
+.intro-image {
+    flex: 1; /* Ảnh chiếm 1/3 */
+    text-align: center;
+}
+.anh-chan-dung {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    border-radius: 8px;
+    border: 3px solid #ddd;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.anh-chan-dung:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+.caption {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #777;
+    margin-top: 10px;
+}
+
+/* --- Thiết kế Link (Đường dẫn) --- */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+a:hover, a:focus {
+    color: #e04040;
+    text-decoration: underline;
+}
+
+/* --- Thư viện ảnh (Dùng chung cho Di tích và Thư viện) --- */
+.gallery-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+.gallery-item {
+    flex-basis: 250px; /* Độ rộng cơ bản */
+    flex-grow: 1; /* Tự lớn lên */
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    overflow: hidden;
+    text-align: center;
+    background-color: #fff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.gallery-item:hover {
+    transform: translateY(-5px); /* Nhấc ảnh lên */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Giữ tỷ lệ ảnh */
+    display: block;
+    border-bottom: 1px solid var(--border-color);
+}
+.gallery-item figcaption {
+    padding: 15px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: var(--text-light);
+}
+
+/* --- Phần Vinh danh (Trích dẫn UNESCO) --- */
+.quote-box {
+    background-color: var(--bg-color);
+    border-left: 5px solid var(--primary-color); /* Viền đỏ */
+    padding: 25px 30px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 20px;
+}
+.quote-box blockquote {
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--text-color);
+    line-height: 1.6;
+    margin: 0;
+}
+.quote-box .quote-author {
+    margin-top: 15px;
+    font-size: 1rem;
+    color: var(--text-light);
+    text-align: right;
+    font-style: normal;
+}
+
+/* --- Phần Câu nói (Các trích dẫn nhỏ) --- */
+.quotes-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 cột */
+    gap: 20px;
+}
+.quote-box.simple-quote {
+    background-color: #fff;
+    border: 1px solid var(--border-color);
+    border-left: 5px solid var(--secondary-color); /* Viền vàng */
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.quote-box.simple-quote blockquote {
+    font-size: 1.15rem;
+    font-style: italic;
+    min-height: 80px; /* Giữ các box đều nhau */
+}
+.quote-box.simple-quote .quote-author {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    font-style: normal;
+}
+
+/* --- Thư viện Video --- */
+.video-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+.video-wrapper {
+    flex-basis: 400px;
+    flex-grow: 1;
+    text-align: center;
+}
+.video-wrapper iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9; /* Giữ tỷ lệ 16:9 */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.video-wrapper p {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: var(--text-light);
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 25px;
+    margin-top: 20px;
+    background-color: #333;
+    color: white;
+    font-size: 0.9rem;
+}
+
+/* --- NÚT SCROLL TO TOP --- */
+#scrollToTopBtn {
+    display: none; /* Ẩn mặc định */
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    z-index: 99;
+    font-size: 1.5rem;
+    border: none;
+    outline: none;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 50%; /* Nút tròn */
+    line-height: 1;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+}
+#scrollToTopBtn:hover {
+    background-color: #c00; /* Đỏ đậm hơn */
+}
+
+/* --- HIỆU ỨNG FADE-IN KHI CUỘN (Reveal) --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+/* Class này sẽ được JS thêm vào khi cuộn */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* --- Responsive (Thiết bị di động) --- */
+@media (max-width: 768px) {
+    body { padding-top: 50px; }
+
+    #navbar { padding: 0 10px; }
+    .nav-links li a { padding: 15px 8px; font-size: 0.8rem; }
+    
+    main { margin: 10px; padding: 15px; }
+    
+    /* Xếp chồng chữ và ảnh */
+    .intro-flex { flex-direction: column; }
+    .intro-image { margin-top: 20px; width: 100%; }
+    .anh-chan-dung { max-width: 80%; margin: 0 auto; }
+
+    /* Xếp chồng video */
+    .video-container { flex-direction: column; gap: 20px; }
+    .video-wrapper { flex-basis: 100%; }
+
+    /* Xếp chồng các câu nói */
+    .quotes-container { grid-template-columns: 1fr; }
+    .quote-box.simple-quote blockquote { min-height: auto; }
+
+    /* Giảm kích thước font */
+    /* Cần điều chỉnh lại font-size cho h1 trong media query */
+    #home h1 { font-size: 2.2rem; }
+    
+    section h2 { font-size: 1.8rem; }
+    .quote-box blockquote { font-size: 1.1rem; }
+}
